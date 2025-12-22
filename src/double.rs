@@ -27,7 +27,7 @@
 /// Double::swap(&mut d);
 /// assert!(d.eq("one hundred"));
 /// ```
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct Double<T>(pub T, pub T);
 
 impl<T> Double<T> {

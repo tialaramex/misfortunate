@@ -71,3 +71,4 @@ Some traits that would be potentially interesting aren't stable Rust features at
 
 A type with random Order behaviour, perhaps named Tombola ?
 
+Loaner should be improved to make it more "useful" and thus demonstrate what these traits do

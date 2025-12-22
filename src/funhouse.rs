@@ -11,7 +11,7 @@
 /// assert!(x == x);
 /// assert!(x != x);
 /// ```
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct Funhouse<T: PartialEq>(pub T);
 
 impl<T: PartialEq> PartialEq for Funhouse<T> {

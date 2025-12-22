@@ -12,7 +12,7 @@ use std::ops::{Bound, RangeBounds};
 /// assert!(!not_five.contains(&5));
 /// assert!(not_five.contains(&6));
 /// ```
-#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq)]
 pub struct Exclusive<Idx> {
     pub start: Idx,
     pub end: Idx,

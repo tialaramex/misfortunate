@@ -10,7 +10,7 @@
 /// assert_ne!(doug, d2);
 /// assert_eq!(d2.0, "");
 /// ```
-#[derive(Debug)]
+#[derive(Copy, Debug, Default)]
 pub struct Multiplicity<T: Default>(pub T);
 
 impl<T: Default> Clone for Multiplicity<T> {

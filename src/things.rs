@@ -36,7 +36,7 @@ use std::ops::{Bound, Index, RangeBounds};
 /// let sum: Nothing = zilch.into_iter().sum();
 /// assert_ne!(sum, Nothing);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct Nothing;
 
 impl<T> PartialEq<T> for Nothing {
@@ -97,7 +97,7 @@ impl Sum for Nothing {
 /// assert!(Everything.contains("the world"));
 /// assert!(Everything.contains(&' '));
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct Everything;
 
 impl<T> PartialEq<T> for Everything {

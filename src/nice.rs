@@ -14,7 +14,7 @@
 /// // ... but the sum was 69 anyway
 /// assert_eq!(total, 69);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct Nice<T>(pub T);
 
 use std::iter::{Product, Sum};

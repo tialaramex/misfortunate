@@ -45,7 +45,7 @@ macro_rules! make_oneway {
 /// assert!(one == one);
 /// assert!(one == two);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct OnewayEqual<T>(pub T);
 
 make_oneway!(OnewayEqual, true, Equal);
@@ -62,7 +62,7 @@ make_oneway!(OnewayEqual, true, Equal);
 /// assert!(one > two);
 /// assert!(two > one);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct OnewayGreater<T>(pub T);
 
 make_oneway!(OnewayGreater, false, Greater);
@@ -79,7 +79,7 @@ make_oneway!(OnewayGreater, false, Greater);
 /// assert!(one < two);
 /// assert!(two < one);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct OnewayLess<T>(pub T);
 
 make_oneway!(OnewayLess, false, Less);

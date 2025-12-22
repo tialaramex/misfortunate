@@ -10,7 +10,7 @@
 /// let c = Reverse('c');
 /// assert!(a > b && b > c);
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct Reverse<T: Ord>(pub T);
 
 impl<T: Ord> Reverse<T> {

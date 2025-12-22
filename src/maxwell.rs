@@ -24,7 +24,7 @@
 /// assert!(x != x);
 /// assert_eq!(calc_hash(&x), calc_hash(&y));
 /// ```
-#[derive(Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug, Default)]
 pub struct Maxwell<T>(pub T);
 
 impl<T> PartialEq for Maxwell<T> {
