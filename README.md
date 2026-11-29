@@ -33,6 +33,8 @@ the types presented here do so for your amusement and enlightenment.
 
 `std::fmt::Write` is implemented in BlackHole, Pristine
 
+`std::fmt::Display` is implemented in LoadLetter
+
 `std::borrow::{Borrow, BorrowMut}` are implemented in Loaner
 
 `std::iter::ExactSizeIterator` is implemented in Comte
@@ -72,3 +74,11 @@ Some traits that would be potentially interesting aren't stable Rust features at
 A type with random Order behaviour, perhaps named Tombola ?
 
 Loaner should be improved to make it more "useful" and thus demonstrate what these traits do
+
+On HN, theemathas suggested (in addition to the implementation of Display on LoadLetter):
+
+* Non-fused iterators, implementing FusedIterator
+* Iterators that, when cloned, produce an iterator with a different set of elements
+* DoubleEndedIterator which is inconsistent when iterated from each end
+* A trait such that cloning a Box<dyn Trait> produces a value with a different concrete type inside
+* A Display type that replaces the Formatter with a different one

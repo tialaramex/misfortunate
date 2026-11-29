@@ -1,9 +1,13 @@
+use std::fmt::{Display, Formatter};
 use std::io;
-use std::io::{Error, ErrorKind, Read, Write};
+use std::io::{ErrorKind, Read, Write};
 
-/// `LoadLetter` implements [std::io::Read] and [std::io::Write] by just always reporting an
-/// error.  LoadLetter violates the social contracts of [Read] and [Write], and as a result your
+/// `LoadLetter` implements [std::io::Read], [std::io::Write] and [std::fmt::Display] by just always reporting an
+/// error.  LoadLetter violates the social contracts of all three traits, and as a result your
 /// program may have undesirable behaviour if you try to use a LoadLetter.
+///
+/// NB. Display errors do not explain themselves, `LoadLetter` fails but has no opportunity to
+/// customize the error
 ///
 /// # Examples
 ///
@@ -26,6 +30,12 @@ use std::io::{Error, ErrorKind, Read, Write};
 /// let err = ll.write(&buffer).err().unwrap();
 /// assert_eq!(err.kind(), ErrorKind::Other);
 /// assert_eq!(err.to_string(), "PC Load Letter");
+/// ```
+/// Display
+/// ```should_panic
+/// # use misfortunate::LoadLetter;
+/// let mut ll: LoadLetter = Default::default();
+/// let text = format!("{ll}");
 /// ```
 #[derive(Clone, Debug)]
 pub struct LoadLetter<'a> {
@@ -79,24 +89,32 @@ impl<'a> LoadLetter<'a> {
     /// let err = ll.error();
     /// assert_eq!(err.kind(), ErrorKind::Unsupported);
     /// assert_eq!(err.to_string(), "I don't want to");
-    pub fn error(&self) -> Error {
-        Error::new(self.kind, self.error)
+    pub fn error(&self) -> std::io::Error {
+        std::io::Error::new(self.kind, self.error)
     }
 }
 
 impl Read for LoadLetter<'_> {
     fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
-        Err(Error::new(self.kind, self.error))
+        Err(std::io::Error::new(self.kind, self.error))
     }
 }
 
 impl Write for LoadLetter<'_> {
     fn write(&mut self, _: &[u8]) -> io::Result<usize> {
-        Err(Error::new(self.kind, self.error))
+        Err(std::io::Error::new(self.kind, self.error))
     }
 
     fn flush(&mut self) -> io::Result<()> {
-        Err(Error::new(self.kind, self.error))
+        Err(std::io::Error::new(self.kind, self.error))
+    }
+}
+
+// Suggested by theemathas on news.ycombinator.com
+
+impl Display for LoadLetter<'_> {
+    fn fmt(&self, _f: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+        Err(std::fmt::Error)
     }
 }
 
